@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>S.M.P.K • Sistem Maklumat Pengawal Keselamatan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0f172a;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Bingkai pemotong untuk menolak banner atas Apps Script ke luar skrin */
+    .viewport-clip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    /* Anjak ke atas sekitar 36px - 44px untuk cuba menyembunyikan banner Google */
+    iframe#smpkFrame {
+      width: 100%;
+      height: calc(100% + 42px);
+      margin-top: -42px;
+      border: none;
+      display: block;
+      background: #0f172a;
+    }
+
+    .top-bar-mini {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      opacity: 0.85;
+    }
+
+    .top-bar-mini button,
+    .top-bar-mini a {
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-clip">
+    <iframe
+      id="smpkFrame"
+      src="TUKAR_KE_URL_EXEC_APPS_SCRIPT_ANDA"
+      allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
+      loading="eager">
+    </iframe>
+  </div>
+
+  <div class="top-bar-mini">
+    <button type="button" onclick="tukarLaluan('')">Utama</button>
+    <button type="button" onclick="tukarLaluan('admin-mobile')">Admin Mobile</button>
+    <button type="button" onclick="tukarLaluan('smpk-board')">Board</button>
+    <button type="button" onclick="tukarLaluan('game-rpg')">RPG</button>
+  </div>
+
+  <script>
+    // Gantikan dengan URL /exec sebenar (tanpa tanda ? di hujung)
+    var BASE_EXEC_URL = "https://script.google.com/macros/s/AKfycbwSHrGau5lZgUJpTmThGlKt2vz1_aQHqUQ-ObOWiV6k3WPCFIkx05HZ1rX5oLr5ERpmqg/exec";
+
+    function tukarLaluan(halaman) {
+      var frame = document.getElementById("smpkFrame");
+      if (!frame) return;
+      if (!halaman) {
+        frame.src = BASE_EXEC_URL;
+      } else {
+        frame.src = BASE_EXEC_URL + "?p=" + encodeURIComponent(halaman);
+      }
+    }
+
+    // Sokong parameter ?p= pada URL GitHub Pages sendiri (contoh: ?p=admin-mobile)
+    (function initDariUrl() {
+      var params = new URLSearchParams(window.location.search);
+      var p = params.get("p");
+      if (p) {
+        tukarLaluan(p);
+      } else {
+        document.getElementById("smpkFrame").src = BASE_EXEC_URL;
+      }
+    })();
+  </script>
+</body>
+</html>
