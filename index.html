@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="S.M.P.K">
   <title>S.M.P.K • Sistem Maklumat Pengawal Keselamatan</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="https://i.ibb.co/YTVqf7BY/IMG-20261018-014733.png">
+  <link rel="apple-touch-icon" href="https://i.ibb.co/YTVqf7BY/IMG-20261018-014733.png">
+
   <style>
     * {
       box-sizing: border-box;
@@ -44,14 +54,13 @@
   <div class="viewport-clip">
     <iframe
       id="smpkFrame"
-      src="TUKAR_KE_URL_EXEC_APPS_SCRIPT_ANDA"
+      src="https://script.google.com/macros/s/AKfycbwSHrGau5lZgUJpTmThGlKt2vz1_aQHqUQ-ObOWiV6k3WPCFIkx05HZ1rX5oLr5ERpmqg/exec"
       allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
       loading="eager">
     </iframe>
   </div>
 
   <script>
-    // Gantikan dengan URL /exec sebenar daripada projek SMPK 2027 anda
     var BASE_EXEC_URL = "https://script.google.com/macros/s/AKfycbwSHrGau5lZgUJpTmThGlKt2vz1_aQHqUQ-ObOWiV6k3WPCFIkx05HZ1rX5oLr5ERpmqg/exec";
 
     (function initDariUrl() {
